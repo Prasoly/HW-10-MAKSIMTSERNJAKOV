@@ -1,50 +1,58 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test';
+import { StatusCodes } from 'http-status-codes';
 
-import { StatusCodes } from 'http-status-codes'
 
-const BASE_URL = 'https://backend.tallinn-learning.ee/test-orders'
+const BASE_URL_GET = 'https://backend.tallinn-learning.ee/test-orders/1';
+const BASE_URL_PUT = 'https://backend.tallinn-learning.ee/test-orders/9';
+const BASE_URL_DELETE = 'https://backend.tallinn-learning.ee/test-orders/9';
 
-test('get order with correct id should receive code 200', async ({ request }) => {
-  const response = await request.get(`${BASE_URL}/1`) // .get(BASE_URL + '/1')
-  expect(response.status()).toBe(200)
-})
+// Токен/ключ
+const API_KEY = '1234567890123456';
 
-test('get order with incorrect id should receive code 400', async ({ request }) => {
-  const responseOrderId0 = await request.get(`${BASE_URL}/0`)
-  const responseOrderId11 = await request.get(`${BASE_URL}/11`)
-  const responseOrderIdNull = await request.get(`${BASE_URL}/null`)
-  const responseOrderIdTest = await request.get(`${BASE_URL}/test`)
 
-  expect(responseOrderId0.status()).toBe(StatusCodes.BAD_REQUEST)
-  expect(responseOrderId11.status()).toBe(StatusCodes.BAD_REQUEST)
-  expect(responseOrderIdNull.status()).toBe(StatusCodes.BAD_REQUEST)
-  expect(responseOrderIdTest.status()).toBe(StatusCodes.BAD_REQUEST)
-})
+test('GET order by ID - should return 200', async ({ request }) => {
+  const response = await request.get(BASE_URL_GET, {
+    headers: {
+      'api_key': API_KEY
+    }
+  });
 
-test('post order with correct data should receive code 200', async ({ request }) => {
-  // prepare request body
-  const requestBody = {
-    status: 'OPEN',
-    courierId: 0,
-    customerName: 'string',
-    customerPhone: 'string',
-    comment: 'string',
-    id: 0,
-  }
-  // Send a POST request to the server
-  const response = await request.post(BASE_URL, {
-    data: requestBody,
-  })
-  // Log the response status and body
-  console.log('response status:', response.status())
-  console.log('response body:', await response.json())
-  expect(response.status()).toBe(StatusCodes.OK)
-})
+  console.log('GET status:', response.status());
+  console.log('GET body:', await response.text());
 
-// if (true) {
-//
-// } else {
-//
-// }
-//
-// true ? {} : {}
+  expect(response.status()).toBe(StatusCodes.OK);
+});
+
+
+test('PUT update order status - should return 200', async ({ request }) => {
+  const body = {
+    status: 'OPEN'
+  };
+
+  const response = await request.put(BASE_URL_PUT, {
+    data: body,
+    headers: {
+      'api_key': API_KEY,
+
+    }
+  });
+
+  console.log('PUT status:', response.status());
+  console.log('PUT body:', await response.text());
+
+  expect(response.status()).toBe(StatusCodes.OK);
+});
+
+
+test('DELETE order by ID - should return 200', async ({ request }) => {
+  const response = await request.delete(BASE_URL_DELETE, {
+    headers: {
+      'api_key': API_KEY
+    }
+  });
+
+  console.log('DELETE status:', response.status());
+  console.log('DELETE body:', await response.text());
+
+  expect(response.status()).toBe(204);
+});
