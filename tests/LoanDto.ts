@@ -22,3 +22,4 @@ export class LoanDTO {
     this.loanPeriod = loanPeriod
   }
 }
+sdsad
