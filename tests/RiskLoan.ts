@@ -1,25 +1,21 @@
-import { expect } from "@playwright/test";
-
 export class RiskLoan {
-  income: number;
-  debt: number;
-  age: number;
-  employed: boolean;
-  loanAmount: number;
-  loanPeriod: number;
+  riskScore: number;
+  riskLevel: string;
+  riskPeriods: number;
+  applicationId: string;
+  riskDecision: string;
 
-  private constructor(
-    income: number,
-    debt: number,
-    age: number,
-    employed: boolean,
-    loanAmount: number,
-    loanPeriod: number,
+  constructor(
+    riskScore: number,
+    riskLevel: string,
+    riskPeriods: number,
+    applicationId: string,
+    riskDecision: string
   ) {
-    this.income = income;
-    this.debt = debt;
-    this.age = age;
-    this.employed = employed;
-    this.loanAmount = loanAmount;
-    this.loanPeriod = loanPeriod;
+    this.riskScore = riskScore;
+    this.riskLevel = riskLevel;
+    this.riskPeriods = riskPeriods;
+    this.applicationId = applicationId;
+    this.riskDecision = riskDecision;
   }
+}
