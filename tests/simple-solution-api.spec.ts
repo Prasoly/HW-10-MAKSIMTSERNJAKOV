@@ -56,4 +56,3 @@ test('DELETE order by ID - should return 200', async ({ request }) => {
 
   expect(response.status()).toBe(204);
 });
-
